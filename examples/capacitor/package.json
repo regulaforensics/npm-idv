@@ -6,11 +6,11 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/idv": "4.0.329-rc",
-    "@regulaforensics/idv-module-document-reader": "4.0.517-rc",
-    "@regulaforensics/idv-module-face": "4.0.518-rc",
-    "@regulaforensics/document-reader-core-fullauthrfid": "9.11.3771-rc",
-    "@regulaforensics/face-core-basic": "8.5.940-rc",
+    "@regulaforensics/idv": "4.0.338-rc",
+    "@regulaforensics/idv-module-document-reader": "4.0.535-rc",
+    "@regulaforensics/idv-module-face": "4.0.536-rc",
+    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3890-rc",
+    "@regulaforensics/face-core-basic": "8.6.963-rc",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
