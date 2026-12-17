@@ -14,7 +14,7 @@ repositories {
 
 dependencies {
     //noinspection GradleDependency
-    add("implementation", "com.regula.idv:api:4.0.641") {
+    add("implementation", "com.regula.idv:api:4.0.649") {
         isTransitive = true
     }
 }
