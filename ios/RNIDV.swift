@@ -19,16 +19,18 @@ public class RNIDV: RCTEventEmitter {
         resolve: @escaping RCTPromiseResolveBlock,
         reject: @escaping RCTPromiseRejectBlock
     ) {
-        plugin = self
-        args = newArgs
-        var didResolve = false
-        let lock = NSLock()
-        methodCall(method) { data in
-            lock.lock()
-            let alreadyResolved = didResolve
-            didResolve = true
-            lock.unlock()
-            if !alreadyResolved { resolve(data.toSendable()) }
+        DispatchQueue.main.async {
+            plugin = self
+            args = newArgs
+            var didResolve = false
+            let lock = NSLock()
+            methodCall(method) { data in
+                lock.lock()
+                let alreadyResolved = didResolve
+                didResolve = true
+                lock.unlock()
+                if !alreadyResolved { resolve(data.toSendable()) }
+            }
         }
     }
 }
@@ -42,11 +44,9 @@ func sendEvent(_ event: String, _ data: Any? = nil) {
 }
 
 func withPresenter(_ action: @escaping (UIViewController) -> Void) {
-    DispatchQueue.main.async {
-        if let presenter = RCTPresentedViewController() {
-            action(presenter)
-            return
-        }
-        print("REGULA: Cannot present IDV UI: no presenter available.")
+    if let presenter = RCTPresentedViewController() {
+        action(presenter)
+        return
     }
+    print("REGULA: Cannot present IDV UI: no presenter available.")
 }

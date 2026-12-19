@@ -1,10 +1,11 @@
 import {
     exec,
     serializeInterface,
-    setDidStartSessionCompletion,
-    setDidEndSessionCompletion,
-    setDidStartRestoreSessionCompletion,
-    setDidContinueRemoteSessionCompletion,
+    _setDidStartSessionCompletion,
+    _setDidEndSessionCompletion,
+    _setDidStartRestoreSessionCompletion,
+    _setDidContinueRemoteSessionCompletion,
+    _setDidReceiveLogEventCompletion,
 } from './internal/bridge'
 
 import { TokenConnectionConfig } from './config/token_connection_config'
@@ -38,11 +39,11 @@ export class IDV {
 
     setListener(options) {
         const value = options ?? {}
-        setDidStartSessionCompletion(value.didStartSession)
-        setDidEndSessionCompletion(value.didEndSession)
-        setDidStartRestoreSessionCompletion(value.didStartRestoreSession)
-        setDidContinueRemoteSessionCompletion(value.didContinueRemoteSession)
-        setDidReceiveLogEventCompletion(value.didReceiveLogEvent)
+        _setDidStartSessionCompletion(value.didStartSession)
+        _setDidEndSessionCompletion(value.didEndSession)
+        _setDidStartRestoreSessionCompletion(value.didStartRestoreSession)
+        _setDidContinueRemoteSessionCompletion(value.didContinueRemoteSession)
+        _setDidReceiveLogEventCompletion(value.didReceiveLogEvent)
     }
 
     set sessionRestoreMode(val) {
@@ -50,7 +51,7 @@ export class IDV {
     }
 
     set logLevel(val) {
-        exec('setLogLevel', [val])
+        exec('setLogLevel', [Array.from(val)])
     }
 
     async getCurrentSessionId() {
@@ -90,6 +91,14 @@ export class IDV {
     async startWorkflow(config) {
         const response = await exec('startWorkflow', [serializeInterface(config, StartWorkflowConfig)])
         return completionFromResponse(response, json => WorkflowResult.fromJson(json))
+    }
+
+    async isWorkflowInProgress() {
+        return await exec('isWorkflowInProgress', [])
+    }
+
+    async resumeWorkflow() {
+        return await exec('resumeWorkflow', [])
     }
 
     async getWorkflows() {

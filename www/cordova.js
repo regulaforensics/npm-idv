@@ -156,21 +156,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 class PrepareWorkflowConfig {
     workflowId
+    locale
 
     constructor(params) {
         this.workflowId = params?.workflowId
+        this.locale = params?.locale
     }
 
     static fromJson(jsonObject) {
         if (jsonObject == null) return null
         const result = new PrepareWorkflowConfig()
         result.workflowId = jsonObject["workflowId"]
+        result.locale = jsonObject["locale"]
         return result
     }
 
     toJson() {
         return {
             "workflowId": this.workflowId,
+            "locale": this.locale,
         }
     }
 }
@@ -338,13 +342,13 @@ class TokenConnectionConfig {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   _setDidContinueRemoteSessionCompletion: () => (/* binding */ _setDidContinueRemoteSessionCompletion),
+/* harmony export */   _setDidEndSessionCompletion: () => (/* binding */ _setDidEndSessionCompletion),
+/* harmony export */   _setDidReceiveLogEventCompletion: () => (/* binding */ _setDidReceiveLogEventCompletion),
+/* harmony export */   _setDidStartRestoreSessionCompletion: () => (/* binding */ _setDidStartRestoreSessionCompletion),
+/* harmony export */   _setDidStartSessionCompletion: () => (/* binding */ _setDidStartSessionCompletion),
 /* harmony export */   exec: () => (/* binding */ exec),
-/* harmony export */   serializeInterface: () => (/* binding */ serializeInterface),
-/* harmony export */   setDidContinueRemoteSessionCompletion: () => (/* binding */ setDidContinueRemoteSessionCompletion),
-/* harmony export */   setDidEndSessionCompletion: () => (/* binding */ setDidEndSessionCompletion),
-/* harmony export */   setDidReceiveLogEventCompletion: () => (/* binding */ setDidReceiveLogEventCompletion),
-/* harmony export */   setDidStartRestoreSessionCompletion: () => (/* binding */ setDidStartRestoreSessionCompletion),
-/* harmony export */   setDidStartSessionCompletion: () => (/* binding */ setDidStartSessionCompletion)
+/* harmony export */   serializeInterface: () => (/* binding */ serializeInterface)
 /* harmony export */ });
 /* harmony import */ var _cordova__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cordova */ "./src/internal/cordova.js");
 
@@ -363,33 +367,38 @@ function serializeInterface(value, ctor) {
     return (new ctor(value)).toJson()
 }
 
-function setEvent(id, completion, transform) {
+function _setEvent(id, completion, fromJson) {
     eventManager.removeAllListeners(id)
-    if (transform === undefined) transform = func => func
-    if (completion !== undefined) eventManager.addListener(id, transform(completion))
+    if (completion == null) return
+    if (fromJson == null) eventManager.addListener(id, completion)
+    else eventManager.addListener(id, data => {
+        data = fromJson(data)
+        if (data !== null && typeof data[Symbol.iterator] === 'function') completion(...data)
+        else completion(data)
+    })
 }
 
-function setDidStartSessionCompletion(completion) {
-    setEvent('didStartSessionEvent', completion)
+function _setDidStartSessionCompletion(completion) {
+    _setEvent('didStartSessionEvent', completion)
 }
 
-function setDidEndSessionCompletion(completion) {
-    setEvent('didEndSessionEvent', completion)
+function _setDidEndSessionCompletion(completion) {
+    _setEvent('didEndSessionEvent', completion)
 }
 
-function setDidStartRestoreSessionCompletion(completion) {
-    setEvent('didStartRestoreSessionEvent', completion)
+function _setDidStartRestoreSessionCompletion(completion) {
+    _setEvent('didStartRestoreSessionEvent', completion)
 }
 
-function setDidContinueRemoteSessionCompletion(completion) {
-    setEvent('didContinueRemoteSessionEvent', completion)
+function _setDidContinueRemoteSessionCompletion(completion) {
+    _setEvent('didContinueRemoteSessionEvent', completion)
 }
 
-function setDidReceiveLogEventCompletion(completion) {
-    setEvent('didReceiveLogEventEvent', completion, json => {
+function _setDidReceiveLogEventCompletion(completion) {
+    _setEvent('didReceiveLogEventEvent', completion, json => {
         var jsonObject = JSON.parse(json)
-        var level = jsonObject["level"];
-        var message = jsonObject["message"];
+        var level = jsonObject["level"]
+        var message = jsonObject["message"]
         return [level, message]
     })
 }
@@ -646,11 +655,11 @@ class IDV {
 
     setListener(options) {
         const value = options ?? {}
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.setDidStartSessionCompletion)(value.didStartSession)
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.setDidEndSessionCompletion)(value.didEndSession)
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.setDidStartRestoreSessionCompletion)(value.didStartRestoreSession)
-        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.setDidContinueRemoteSessionCompletion)(value.didContinueRemoteSession)
-        setDidReceiveLogEventCompletion(value.didReceiveLogEvent)
+        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDidStartSessionCompletion)(value.didStartSession)
+        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDidEndSessionCompletion)(value.didEndSession)
+        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDidStartRestoreSessionCompletion)(value.didStartRestoreSession)
+        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDidContinueRemoteSessionCompletion)(value.didContinueRemoteSession)
+        ;(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__._setDidReceiveLogEventCompletion)(value.didReceiveLogEvent)
     }
 
     set sessionRestoreMode(val) {
@@ -658,7 +667,7 @@ class IDV {
     }
 
     set logLevel(val) {
-        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)('setLogLevel', [val])
+        (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)('setLogLevel', [Array.from(val)])
     }
 
     async getCurrentSessionId() {
@@ -698,6 +707,14 @@ class IDV {
     async startWorkflow(config) {
         const response = await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)('startWorkflow', [(0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.serializeInterface)(config, _config_start_workflow_config__WEBPACK_IMPORTED_MODULE_5__.StartWorkflowConfig)])
         return completionFromResponse(response, json => _model_workflow_result__WEBPACK_IMPORTED_MODULE_10__.WorkflowResult.fromJson(json))
+    }
+
+    async isWorkflowInProgress() {
+        return await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)('isWorkflowInProgress', [])
+    }
+
+    async resumeWorkflow() {
+        return await (0,_internal_bridge__WEBPACK_IMPORTED_MODULE_0__.exec)('resumeWorkflow', [])
     }
 
     async getWorkflows() {

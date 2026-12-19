@@ -32,6 +32,8 @@ fun methodCall(method: String, callback: Callback): Any = when (method) {
     "configureWithApiKey" -> configureWithApiKey(callback, args(0))
     "prepareWorkflow" -> prepareWorkflow(callback, args(0))
     "startWorkflow" -> startWorkflow(callback, argsNullable(0))
+    "isWorkflowInProgress" -> callback(instance().isWorkflowInProgress())
+    "resumeWorkflow" -> callback(instance().resumeWorkflow())
     "getWorkflows" -> getWorkflows(callback)
     "startSession" -> startSession(callback, args(0))
     "sendData" -> sendData(callback, args(0))
@@ -125,9 +127,9 @@ fun sendData(callback: Callback, config: JSONObject) = instance().sendData(
     ).send(callback)
 }
 
-fun startLogin(callback: Callback, config: JSONObject) = instance().startLogin(loginConfigFromJSON(config)) {
+fun startLogin(callback: Callback, config: JSONObject) = instance().startLogin(activity, loginConfigFromJSON(config)) {
     generateCompletion(
-        it.isSuccess,
+        it.getOrNull(),
         it.exceptionOrNull() as BaseException?
     ).send(callback)
 }

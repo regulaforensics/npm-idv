@@ -2,14 +2,23 @@ import Foundation
 
 public typealias Callback = (Any?) -> Void
 
+// Args pass null arguments as nils, null elements in arrays as nils,
+// and null values in maps are preserved as NSNull.
 var args: [Any?] = []
 func args<T>(_ index: Int) -> T {
-    return args[index] as! T
+    return argsNullable(index)!
 }
 
 func argsNullable<T>(_ index: Int) -> T? {
-    if args[index] is NSNull { return nil }
-    return args[index] as! T?
+    func fixNulls(_ value: Any?) -> Any? {
+        switch value {
+        case nil, is NSNull: return nil
+        case let dict as [String: Any]: return dict.mapValues { fixNulls($0) ?? NSNull() }
+        case let array as [Any?]: return array.map(fixNulls)
+        default: return value
+        }
+    }
+    return fixNulls(args[index]) as! T?
 }
 
 extension Any? {
@@ -28,7 +37,7 @@ func fixNulls(_ value: Any?) -> Any {
     switch value {
     case let value as [String: Any?]:
         var dict = [String: Any]()
-        for (k, v) in value { dict[k] = fixNulls(v) }
+        for (k, v) in value { if let v { dict[k] = fixNulls(v) } }
         return dict
     case let value as [Any?]: return value.map { fixNulls($0) }
     default: return value

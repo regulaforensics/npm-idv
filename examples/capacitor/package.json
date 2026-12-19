@@ -6,11 +6,11 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/idv": "4.0.347-nightly",
-    "@regulaforensics/idv-module-document-reader": "4.0.553-nightly",
-    "@regulaforensics/idv-module-face": "4.0.554-nightly",
-    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3966-nightly",
-    "@regulaforensics/face-core-basic": "8.6.980-nightly",
+    "@regulaforensics/idv": "4.0.349-nightly",
+    "@regulaforensics/idv-module-document-reader": "4.0.557-nightly",
+    "@regulaforensics/idv-module-face": "4.0.558-nightly",
+    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3981-nightly",
+    "@regulaforensics/face-core-basic": "8.6.983-nightly",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
@@ -26,7 +26,8 @@
       "@expo/config-plugins": {
         "glob": "^14.0.3"
       }
-    }
+    },
+    "tar@^7": "^8.0.2"
   },
   "type": "module"
 }

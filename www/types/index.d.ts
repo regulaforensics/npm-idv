@@ -23,9 +23,7 @@ export {
     WorkflowStep,
 }
 
-/**
- * Entry point of the Regula IDV.
- */
+/** Entry point of the Regula IDV. */
 export class IDV {
     /**
      * The only instance of singleton class {@link IDV}.
@@ -37,7 +35,12 @@ export class IDV {
 
     set sessionRestoreMode(value: SessionRestoreMode)
 
-    /** Default: empty set. */
+    /**
+     * Sets up the log level of the console output.
+     * To receive logs without printing them, use `didReceiveLogEvent` of {@link setListener}.
+     *
+     * Default: empty set.
+     */
     set logLevel(value: Set<IdvLogLevel>)
 
     getCurrentSessionId(): Promise<string | null>
@@ -56,17 +59,33 @@ export class IDV {
 
     startWorkflow(config?: StartWorkflowConfig): Promise<[WorkflowResult | null, string | null]>
 
+    /**
+     * Returns `true` while the workflow launched by {@link startWorkflow} is not completed.
+     */
+    isWorkflowInProgress(): Promise<boolean>
+
+    /**
+     * Brings the running workflow back without restarting it.
+     * Use it when the app is reopened (e.g. by a deep link from an external app) during the workflow.
+     *
+     * Returns `false` if there is no workflow in progress.
+     */
+    resumeWorkflow(): Promise<boolean>
+
     getWorkflows(): Promise<[Workflow[] | null, string | null]>
 
     startSession(config: StartSessionConfig): Promise<[string | null, string | null]>
 
     sendData(config: SendDataConfig): Promise<[boolean, string | null]>
 
-    startLogin(config: LoginConfig): Promise<[boolean, string | null]>
+    startLogin(config: LoginConfig): Promise<[string | null, string | null]>
 }
 
+/** Describes rules how IDV restores the latest unfinished session. */
 export enum SessionRestoreMode {
+    /** IDV tries to restore the latest unfinished session. */
     ENABLED,
+    /** IDV always starts a new session. */
     DISABLED,
 }
 
@@ -75,6 +94,7 @@ export interface IDVListenerOptions {
     didEndSession?: () => void
     didStartRestoreSession?: () => void
     didContinueRemoteSession?: () => void
+    /** Invoked for each log entry. */
     didReceiveLogEvent?: IdvLogEventCompletion
 }
 

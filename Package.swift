@@ -4,13 +4,13 @@ import PackageDescription
 
 let package = Package(
     name: "@regulaforensics/idv",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS(.v16)],
     products: [.library(name: "@regulaforensics/idv", targets: ["@regulaforensics/idv"])],
     dependencies: [
         .package(url: "https://github.com/apache/cordova-ios.git", branch: "master"),
         .package(
             url: "https://github.com/regulaforensics/IDVSDK-Swift-Package",
-            exact: "4.0.2247-nightly"
+            exact: "4.0.2252-nightly"
         )
     ],
     targets: [
