@@ -14,12 +14,12 @@ import com.facebook.react.bridge.ReactMethod
 import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.facebook.react.uimanager.ViewManager
-import org.json.JSONArray
-import org.json.JSONObject
 
 var listenerCount = 0
 
-lateinit var args: JSONArray
+// Args pass null arguments as nulls, null elements in arrays as nulls,
+// but in maps keys with null values are removed.
+lateinit var args: List<Any?>
 lateinit var binding: ReactContext
 val context: Context
     get() = binding.applicationContext
@@ -28,17 +28,16 @@ val activity: Activity
 
 fun sendEvent(event: String, data: Any? = "") {
     if (listenerCount <= 0) return
-    val result = if (data is JSONObject || data is JSONArray) data.toString() else data.toString() + ""
-    binding.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java).emit(event, result)
+    binding.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java).emit(event, data.toSendable())
 }
 
 @Suppress("UNCHECKED_CAST")
-fun <T> argsNullable(index: Int): T? {
-    val value = args[index]
-    if (value is Double && value % 1 == 0.0) return value.toInt() as T
-    if (value.toString() == "null") return null
-    return value as T
-}
+fun <T> argsNullable(index: Int): T? = when (val value = args[index]) {
+    is Map<*, *> -> value.toJson()
+    is List<*> -> value.toJson()
+    is Double -> if (value % 1 == 0.0) value.toInt() else value
+    else -> value
+} as T?
 
 class RNIDVPackage : ReactPackage {
     override fun createNativeModules(reactContext: ReactApplicationContext) = listOf(RNIDVModule(reactContext))
@@ -62,7 +61,7 @@ class RNIDVModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaM
 
     @ReactMethod
     fun exec(method: String, arguments: ReadableArray, promise: Promise) {
-        args = JSONArray(arguments.toArrayList())
+        args = arguments.toArrayList()
         try {
             methodCall(method) { data -> promise.resolve(data.toSendable()) }
         } catch (error: Throwable) {

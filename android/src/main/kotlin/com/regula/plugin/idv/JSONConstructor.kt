@@ -18,7 +18,7 @@ import org.json.JSONObject
 
 fun generateCompletion(success: Any?, error: BaseException?) = mapOf(
     "success" to success,
-    "error" to error?.message
+    "error" to error?.fullChain()
 ).toJson()
 
 // Config ------------------------------
@@ -63,14 +63,18 @@ fun generateApiKeyConnectionConfig(it: ApiKeyConnectionConfig) = mapOf(
     "httpTimeoutMs" to it.httpTimeoutMs,
 ).toJson()
 
-fun prepareWorkflowConfigFromJSON(it: JSONObject) = PrepareWorkflowConfig(
-    it.getString("workflowId"),
-)
+fun prepareWorkflowConfigFromJSON(input: JSONObject) = input.let {
+    val builder = PrepareWorkflowConfig.Builder(input.getString("workflowId"))
+    input.getStringOrNull("locale")?.let { builder.setLocale(it) }
+    builder.build()
+}
 
 fun generatePrepareWorkflowConfig(it: PrepareWorkflowConfig) = mapOf(
     "workflowId" to it.workflowId,
+    "locale" to it.locale,
 ).toJson()
 
+@Suppress("DEPRECATION")
 fun startWorkflowConfigFromJSON(input: JSONObject?) = input?.let { json ->
     val builder = StartWorkflowConfig.Builder()
 
@@ -80,6 +84,7 @@ fun startWorkflowConfigFromJSON(input: JSONObject?) = input?.let { json ->
     builder.build()
 }
 
+@Suppress("DEPRECATION")
 fun generateStartWorkflowConfig(input: StartWorkflowConfig?) = input?.let {
     mapOf(
         "locale" to it.locale,

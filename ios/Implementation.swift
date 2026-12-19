@@ -18,6 +18,8 @@ func methodCall(_ method: String, _ callback: @escaping Callback) {
     case("configureWithApiKey"): configureWithApiKey(callback, args(0))
     case("prepareWorkflow"): prepareWorkflow(callback, args(0))
     case("startWorkflow"): startWorkflow(callback, argsNullable(0))
+    case("isWorkflowInProgress"): callback(IDV.shared.isWorkflowInProgress)
+    case("resumeWorkflow"): callback(IDV.shared.resumeWorkflow())
     case("getWorkflows"): getWorkflows(callback)
     case("startSession"): startSession(callback, args(0))
     case("sendData"): sendData(callback, args(0))
@@ -29,12 +31,10 @@ func methodCall(_ method: String, _ callback: @escaping Callback) {
 // MARK: - Implementation
 
 func initialize(_ callback: @escaping Callback) {
-    DispatchQueue.main.async {
-        IDV.shared.initialize(config: IDVInitConfig(), completion: { result in
-            IDV.shared.delegate = delegate
-            callback(generateCompletion(result.isSuccess, result.failureOrNil))
-        })
-    }
+    IDV.shared.initialize(config: IDVInitConfig(), completion: { result in
+        IDV.shared.delegate = delegate
+        callback(generateCompletion(result.isSuccess, result.failureOrNil))
+    })
 }
 
 func deinitialize(_ callback: @escaping Callback) {

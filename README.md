@@ -19,9 +19,9 @@ android {
 
 ## Demo applications
 In the [examples](examples/) folder you can find 3 demo applications:
-* [React-native](examples/react-native)
+* [React-native](examples/react_native)
 * [Ionic(ionic app with cordova, angular)](examples/ionic)
-* [Capacitor(ionic app with capacitor, react)](examples/capacitor)
+* [Capacitor](examples/capacitor)
 
 Each demo app has its own readme file with instructions on building and installation.
 

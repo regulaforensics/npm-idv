@@ -55,12 +55,13 @@ public func generateApiKeyConnectionConfig(_ data: ApiKeyConnectionConfig) -> [S
 }
 
 public func prepareWorkflowConfigFromJSON(_ data: [String: Any?]) -> PrepareWorkflowConfig {
-    return PrepareWorkflowConfig(workflowId: data["workflowId"] as! String)
+    return PrepareWorkflowConfig(workflowId: data["workflowId"] as! String, locale: data["locale"] as? String)
 }
 
 public func generatePrepareWorkflowConfig(_ data: PrepareWorkflowConfig) -> [String: Any?] {
     return [
-        "workflowId": data.workflowId
+        "workflowId": data.workflowId,
+        "locale": data.locale,
     ]
 }
 
