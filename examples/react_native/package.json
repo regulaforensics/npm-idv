@@ -7,11 +7,11 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/idv": "4.0.350-rc",
-    "@regulaforensics/idv-module-document-reader": "4.0.559-rc",
-    "@regulaforensics/idv-module-face": "4.0.560-rc",
+    "@regulaforensics/idv": "4.0.352-rc",
+    "@regulaforensics/idv-module-document-reader": "4.0.563-rc",
+    "@regulaforensics/idv-module-face": "4.0.564-rc",
     "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3982-rc",
-    "@regulaforensics/face-core-basic": "8.6.984-rc",
+    "@regulaforensics/face-core-basic": "8.5.988-rc",
     "expo": "~58.0.10",
     "expo-build-properties": "~58.0.10",
     "expo-custom-assets": "^1.5.0",
