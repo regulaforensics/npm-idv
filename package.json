@@ -1,6 +1,6 @@
 {
   "name": "@regulaforensics/idv",
-  "version": "4.0.353-nightly",
+  "version": "4.0.358-nightly",
   "description": "This is an npm module for Regula IDV, which unifies access to all Regula products. This plugin makes possible to use it with react-native, cordova and capacitor applications. Supports Android and iOS.",
   "main": "www/react-native/index.js",
   "module": "www/capacitor/index.js",
@@ -12,8 +12,12 @@
       "android"
     ]
   },
-  "dependencies": {
-    "@expo/config-plugins": "^10.0.0"
+  "swiftpmConfig": {
+    "name": "idv"
+  },
+  "scripts": {
+    "capacitor:sync:after": "node spm.js",
+    "capacitor:update:after": "node spm.js"
   },
   "keywords": [
     "react",
@@ -30,12 +34,12 @@
   ],
   "author": "RegulaForensics",
   "license": "commercial",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/regulaforensics/npm-trusted-publisher.git"
-  },
   "homepage": "https://mobile.regulaforensics.com",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/regulaforensics/npm-trusted-publisher.git"
   }
 }

@@ -2,8 +2,7 @@
 set -e
 
 npm install
-npx expo prebuild --no-install
-(cd ios && (pod install || (pod repo update && pod install)))
+npx expo prebuild
 
 mkdir -p android/app/src/main/assets/Regula
 mv android/app/src/main/res/raw/regula.license android/app/src/main/assets/Regula/

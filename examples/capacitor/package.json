@@ -6,28 +6,27 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/idv": "4.0.353-nightly",
-    "@regulaforensics/idv-module-document-reader": "4.0.565-nightly",
-    "@regulaforensics/idv-module-face": "4.0.566-nightly",
+    "@regulaforensics/idv": "4.0.358-nightly",
+    "@regulaforensics/idv-module-document-reader": "4.0.571-nightly",
+    "@regulaforensics/idv-module-face": "4.0.572-nightly",
     "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3997-nightly",
-    "@regulaforensics/face-core-basic": "8.6.990-nightly",
-    "@capacitor/cli": "^8.5.2",
-    "@capacitor/core": "^8.5.2",
-    "@capacitor/ios": "^8.5.2",
-    "@capacitor/android": "^8.5.2",
-    "vite": "^8.3.0"
+    "@regulaforensics/face-core-basic": "8.6.992-nightly",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/android": "^9.2.0",
+    "vite": "^8.4.5"
   },
   "overrides": {
     "xcode": {
       "uuid": "^11.1.1"
     },
-    "source-map-js": "^1.2.2",
     "@regulaforensics/idv": {
       "@expo/config-plugins": {
         "glob": "^14.0.3"
       }
     },
-    "tar@^7": "^8.0.2"
+    "plist@^3": "^5.0.1"
   },
   "type": "module"
 }

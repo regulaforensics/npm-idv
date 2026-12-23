@@ -1,8 +1,7 @@
 import { registerRootComponent } from 'expo'
-import WebView from 'react-native-webview'
+import { WebView } from '@expo/dom-webview'
 import React from 'react'
-import * as RNFS from 'react-native-fs'
-import { Platform } from 'react-native'
+import { Directory, File, Paths } from 'expo-file-system'
 import { main } from './src/main'
 
 var webViewRef: any
@@ -54,16 +53,15 @@ function parseValue(value: any) {
 }
 
 async function loadWebUI() {
-  const webRoot = Platform.OS === 'ios' ? RNFS.MainBundlePath + '/web/' : 'web/'
-  const readWebFile = Platform.OS === 'ios' ? RNFS.readFile : RNFS.readFileAssets
-  const readWebDir = Platform.OS === 'ios' ? RNFS.readDir : RNFS.readDirAssets
+  const webRoot = new Directory(Paths.bundle, 'web')
   const webImages: Record<string, string> = {}
-  const [styles, content] = await Promise.all(['src/main.css', 'src/main.html'].map(path => readWebFile(webRoot + path, 'utf8')))
+  const [styles, content] = await Promise.all(['src/main.css', 'src/main.html'].map(path => new File(webRoot, path).text()))
 
-  for (const file of (await readWebDir(webRoot + 'images')).filter(file => file.isFile())) {
-    const extension = file.name.split('.').pop()!.toLowerCase()
+  for (const file of new Directory(webRoot, 'images').list()) {
+    if (!(file instanceof File)) continue
+    const extension = file.extension.slice(1).toLowerCase()
     const type = ({ jpg: 'jpeg', svg: 'svg+xml' } as Record<string, string>)[extension] ?? extension
-    webImages['images/' + file.name] = `data:image/${type};base64,${await readWebFile(file.path, 'base64')}`
+    webImages['images/' + file.name] = `data:image/${type};base64,${await file.base64()}`
   }
 
   const html = content.replace(/src="([^"]+)"/g, (match, path) => webImages[path] ? `src="${webImages[path]}"` : match)
@@ -85,9 +83,7 @@ registerRootComponent(() => {
   return html ? <WebView
     ref={ref => { webViewRef = ref }}
     onMessage={onMessage}
-    originWhitelist={['*']}
-    source={{ html }}
+    source={{ uri: 'data:text/html;charset=utf-8,' + encodeURIComponent(html) }}
     scrollEnabled={false}
-    overScrollMode={'content'}
   /> : null
 })
