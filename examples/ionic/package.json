@@ -7,11 +7,11 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "@regulaforensics/idv": "4.0.357-rc",
-    "@regulaforensics/idv-module-document-reader": "4.0.569-rc",
-    "@regulaforensics/idv-module-face": "4.0.570-rc",
+    "@regulaforensics/idv": "4.0.359-rc",
+    "@regulaforensics/idv-module-document-reader": "4.0.573-rc",
+    "@regulaforensics/idv-module-face": "4.0.574-rc",
     "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3998-rc",
-    "@regulaforensics/face-core-basic": "8.5.988-rc",
+    "@regulaforensics/face-core-basic": "8.6.993-rc",
     "@angular-devkit/build-angular": "^22.1.8",
     "@angular/cli": "^22.1.8",
     "@angular/common": "^22.1.7",
