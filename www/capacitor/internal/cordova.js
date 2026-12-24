@@ -1,9 +1,7 @@
 var _exec = (completion, params, errorCallback = null) => cordova.exec(completion, errorCallback, "IDV", "exec", params)
 
-export const NativeModules = {
-    RNIDV: {
-        exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
-    }
+export const RNIDV = {
+    exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
 }
 
 export class NativeEventEmitter {

@@ -1,6 +1,5 @@
-import { NativeModules, NativeEventEmitter } from './cordova'
+import { RNIDV, NativeEventEmitter } from '././cordova'
 
-const { RNIDV } = NativeModules
 var eventManager = new NativeEventEmitter(RNIDV)
 
 export async function exec(name, params) {

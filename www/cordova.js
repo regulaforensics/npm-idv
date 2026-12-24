@@ -350,14 +350,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   exec: () => (/* binding */ exec),
 /* harmony export */   serializeInterface: () => (/* binding */ serializeInterface)
 /* harmony export */ });
-/* harmony import */ var _cordova__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cordova */ "./src/internal/cordova.js");
+/* harmony import */ var _cordova__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ././cordova */ "./src/internal/cordova.js");
 
 
-const { RNIDV } = _cordova__WEBPACK_IMPORTED_MODULE_0__.NativeModules
-var eventManager = new _cordova__WEBPACK_IMPORTED_MODULE_0__.NativeEventEmitter(RNIDV)
+var eventManager = new _cordova__WEBPACK_IMPORTED_MODULE_0__.NativeEventEmitter(_cordova__WEBPACK_IMPORTED_MODULE_0__.RNIDV)
 
 async function exec(name, params) {
-    return RNIDV.exec(name, params)
+    return _cordova__WEBPACK_IMPORTED_MODULE_0__.RNIDV.exec(name, params)
 }
 
 function serializeInterface(value, ctor) {
@@ -415,14 +414,12 @@ function _setDidReceiveLogEventCompletion(completion) {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   NativeEventEmitter: () => (/* binding */ NativeEventEmitter),
-/* harmony export */   NativeModules: () => (/* binding */ NativeModules)
+/* harmony export */   RNIDV: () => (/* binding */ RNIDV)
 /* harmony export */ });
 var _exec = (completion, params, errorCallback = null) => cordova.exec(completion, errorCallback, "IDV", "exec", params)
 
-const NativeModules = {
-    RNIDV: {
-        exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
-    }
+const RNIDV = {
+    exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
 }
 
 class NativeEventEmitter {

@@ -7,11 +7,11 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "@regulaforensics/idv": "4.0.358-nightly",
-    "@regulaforensics/idv-module-document-reader": "4.0.571-nightly",
-    "@regulaforensics/idv-module-face": "4.0.572-nightly",
-    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.3997-nightly",
-    "@regulaforensics/face-core-basic": "8.6.992-nightly",
+    "@regulaforensics/idv": "4.0.360-nightly",
+    "@regulaforensics/idv-module-document-reader": "4.0.575-nightly",
+    "@regulaforensics/idv-module-face": "4.0.576-nightly",
+    "@regulaforensics/document-reader-core-fullauthrfid": "9.12.4028-nightly",
+    "@regulaforensics/face-core-basic": "8.6.995-nightly",
     "@angular-devkit/build-angular": "^22.1.8",
     "@angular/cli": "^22.1.8",
     "@angular/common": "^22.1.7",
@@ -63,7 +63,8 @@
     "tar@^7": "^8.0.2",
     "vite@^8": "^8.3.7",
     "parse5@^7": "^8.1.1",
-    "plist@^3": "^5.0.1"
+    "plist@^3": "^5.0.1",
+    "domutils@^3": "^4.1.0"
   },
   "cordova": {
     "plugins": {

@@ -1,6 +1,5 @@
-import { NativeModules, NativeEventEmitter } from 'react-native'
+import { RNIDV, NativeEventEmitter } from './react-native'
 
-const { RNIDV } = NativeModules
 var eventManager = new NativeEventEmitter(RNIDV)
 
 export async function exec(name, params) {

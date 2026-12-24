@@ -5,15 +5,14 @@ package com.regula.plugin.idv
 import android.app.Activity
 import android.content.Context
 import android.util.Log
-import com.facebook.react.ReactPackage
+import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContext
-import com.facebook.react.bridge.ReactContextBaseJavaModule
-import com.facebook.react.bridge.ReactMethod
 import com.facebook.react.bridge.ReadableArray
+import com.facebook.react.module.model.ReactModuleInfo
+import com.facebook.react.module.model.ReactModuleInfoProvider
 import com.facebook.react.modules.core.DeviceEventManagerModule
-import com.facebook.react.uimanager.ViewManager
 
 var listenerCount = 0
 
@@ -39,28 +38,30 @@ fun <T> argsNullable(index: Int): T? = when (val value = args[index]) {
     else -> value
 } as T?
 
-class RNIDVPackage : ReactPackage {
-    override fun createNativeModules(reactContext: ReactApplicationContext) = listOf(RNIDVModule(reactContext))
-    override fun createViewManagers(reactContext: ReactApplicationContext) = emptyList<ViewManager<*, *>>()
+class RNIDVPackage : BaseReactPackage() {
+    override fun getModule(name: String, reactContext: ReactApplicationContext) =
+        if (name == NativeIDVSpec.NAME) RNIDVModule(reactContext) else null
+
+    override fun getReactModuleInfoProvider() = ReactModuleInfoProvider {
+        val name = NativeIDVSpec.NAME
+        mapOf(name to ReactModuleInfo(name, name, false, false, false, true))
+    }
 }
 
-class RNIDVModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext) {
+class RNIDVModule(reactContext: ReactApplicationContext) : NativeIDVSpec(reactContext) {
     init {
         binding = reactContext
     }
 
-    @ReactMethod
-    fun addListener(eventName: String) {
+    override fun addListener(eventName: String) {
         listenerCount += 1
     }
 
-    @ReactMethod
-    fun removeListeners(count: Int) {
-        listenerCount -= count
+    override fun removeListeners(count: Double) {
+        listenerCount -= count.toInt()
     }
 
-    @ReactMethod
-    fun exec(method: String, arguments: ReadableArray, promise: Promise) {
+    override fun exec(method: String, arguments: ReadableArray, promise: Promise) {
         args = arguments.toArrayList()
         try {
             methodCall(method) { data -> promise.resolve(data.toSendable()) }
@@ -69,6 +70,4 @@ class RNIDVModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaM
             promise.reject(Throwable("Unexpected error, check logs for details"))
         }
     }
-
-    override fun getName() = "RNIDV"
 }
