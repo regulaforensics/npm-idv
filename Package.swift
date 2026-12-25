@@ -10,7 +10,7 @@ let package = Package(
     platforms: [.iOS(.v16)],
     products: [.library(name: "idv", targets: ["idv"])],
     dependencies: [
-        .package(url: "https://github.com/regulaforensics/IDVSDK-Swift-Package", exact: "4.0.2268-nightly"),
+        .package(url: "https://github.com/regulaforensics/IDVSDK-Swift-Package", exact: "4.0.2272-nightly"),
         // Cordova and Capacitor rewrite the cordova-ios dependency, keep it on one line.
         isReactNative
             ? .package(name: "ReactNative", path: "../../../../xcframeworks")
